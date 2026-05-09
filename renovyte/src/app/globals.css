@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────
+   Renovyte — Design System Tokens (Tailwind v4)
+   ────────────────────────────────────────────── */
+
+@theme inline {
+  /* ── Colors ── */
+  --color-bg-dark: #0B0B0B;
+  --color-bg-cream: #F9F7EC;
+  --color-accent: #7C7C28;
+  --color-accent-hover: #9A9A32;
+  --color-text-primary: #FAFAF4;
+  --color-text-dark: #1A1A14;
+  --color-text-muted: #888880;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-footer-bg: #080808;
+
+  /* ── Fonts ── */
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+
+  /* ── Animations ── */
+  --animate-fade-up: fade-up 0.7s ease-out forwards;
+  --animate-ken-burns: ken-burns 25s ease-in-out infinite alternate;
+  --animate-bounce-arrow: bounce-arrow 2s ease-in-out infinite;
+  --animate-slide-underline: slide-underline 0.3s ease-out forwards;
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+/* ──────────────────────────────────────────────
+   Keyframes
+   ────────────────────────────────────────────── */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes bounce-arrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes slide-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Base Styles
+   ────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-cream);
+  color: var(--color-text-dark);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+/* ──────────────────────────────────────────────
+   Architectural Underline Inputs
+   ────────────────────────────────────────────── */
+
+.input-underline {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.input-underline::placeholder {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.input-underline:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+/* ──────────────────────────────────────────────
+   Scrollbar Styling
+   ────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 3px;
+}
